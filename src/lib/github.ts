@@ -104,7 +104,7 @@ interface GitHubCheckRunsResponse {
 }
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-const GITHUB_REPO = "skridlevsky/openchaos";
+const GITHUB_REPO = "melnkakis/openchaos";
 
 function getHeaders(accept: string): Record<string, string> {
   const headers: Record<string, string> = { Accept: accept };

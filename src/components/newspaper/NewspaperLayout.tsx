@@ -44,7 +44,7 @@ export function NewspaperLayout({ children }: NewspaperLayoutProps) {
         </div>
         <div className="np-footer-links">
           <a
-            href="https://github.com/skridlevsky/openchaos"
+            href="https://github.com/melnkakis/openchaos"
             target="_blank"
             rel="noopener noreferrer"
             className="np-footer-link"

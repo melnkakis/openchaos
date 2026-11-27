@@ -16,7 +16,7 @@ class GitHubApiError extends Error {
   }
 }
 
-const GITHUB_REACTIONS_URL = 'https://api.github.com/repos/skridlevsky/openchaos/issues';
+const GITHUB_REACTIONS_URL = 'https://api.github.com/repos/melnkakis/openchaos/issues';
 const REACTIONS_PER_PAGE = 100;
 const MAX_PRS = 50;
 const MAX_PAGES = 10;

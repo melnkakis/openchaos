@@ -66,15 +66,6 @@ export function Web2Layout({ children }: Web2LayoutProps) {
                       View on GitHub
                     </a>
                     <a
-                      href="https://discord.gg/6S5T5DyzZq"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="discord-chat-button"
-                      style={{ textAlign: 'center', margin: 0, display: 'block' }}
-                    >
-                      Join the Chaos!
-                    </a>
-                    <a
                       href="/museum"
                       className="guestbook-button"
                       style={{ textAlign: 'center', margin: 0, display: 'block', textDecoration: 'none' }}

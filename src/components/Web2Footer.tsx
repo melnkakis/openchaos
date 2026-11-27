@@ -6,7 +6,6 @@ export function Web2Footer() {
           <div className="web2-footer-col-title">OpenChaos</div>
           <a href="https://github.com/skridlevsky/openchaos" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
           <a href="https://blog.openchaos.dev/" target="_blank" rel="noopener noreferrer">Blog</a>
-          <a href="https://discord.gg/6S5T5DyzZq" target="_blank" rel="noopener noreferrer">Discord Community</a>
         </div>
         <div className="web2-footer-col">
           <div className="web2-footer-col-title">Resources</div>

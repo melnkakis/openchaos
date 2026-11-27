@@ -54,14 +54,6 @@ export function NewspaperLayout({ children }: NewspaperLayoutProps) {
           <a href="/museum" className="np-footer-link">
             The Museum
           </a>
-          <a
-            href="https://discord.gg/6S5T5DyzZq"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="np-footer-link"
-          >
-            Letters to the Editor
-          </a>
         </div>
       </footer>
     </div>

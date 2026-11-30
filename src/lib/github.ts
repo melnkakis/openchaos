@@ -1,5 +1,6 @@
 import { validateKey, Key, keypath } from "./engine/common/libgogonuts/process";
 import { hasRhymingWords } from "./rhymes";
+import { getGitHubToken } from "./githubToken";
 export interface PullRequest {
   rank: number;
   number: number;
@@ -146,7 +147,7 @@ interface PullRequestsPage {
 }
 
 async function fetchAllPullRequests(owner: string, repo: string): Promise<GraphQLPullRequest[]> {
-  const token = process.env.GITHUB_TOKEN;
+  const token = await getGitHubToken(repo);
   if (!token) {
     // GitHub's GraphQL API answers no one without a token.
     throw new Error("No GitHub token configured");

@@ -65,6 +65,8 @@ npm install
 npm run dev
 ```
 
+GitHub's GraphQL API needs a token, so run it with yours: `GITHUB_TOKEN=$(gh auth token) npm run dev`.
+
 ## Tech Stack
 
 - Next.js 16 (App Router)

@@ -598,16 +598,6 @@ center {
   flex-shrink: 0;
 }
 
-/* Discord Bookmark */
-.web2-bookmark-discord {
-  background: linear-gradient(to right, rgba(88,101,242,0.1), rgba(114,137,218,0.1));
-  border: 1px solid rgba(88,101,242,0.3);
-}
-
-.web2-bookmark-discord:hover {
-  background: linear-gradient(to right, rgba(88,101,242,0.2), rgba(114,137,218,0.2));
-}
-
 .web2-bookmark-separator {
   height: 1px;
   background: #ddd;
@@ -1931,7 +1921,6 @@ center {
   border-right: none;
 }
 
-/* ===== DISCORD BUTTON STYLES ===== */
 .guestbook-button {
   background: linear-gradient(to bottom, #5b9bd5 0%, #2a5db0 100%);
   color: #fff;
@@ -1952,29 +1941,6 @@ center {
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 
-.discord-chat-button {
-  display: inline-block;
-  background: linear-gradient(to bottom, #7289da 0%, #5865f2 100%);
-  color: #fff;
-  border: 1px solid #4752c4;
-  padding: 8px 16px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  margin: 5px;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
-  transition: background 0.15s, box-shadow 0.15s;
-}
-
-.discord-chat-button:hover {
-  background: linear-gradient(to bottom, #8299ea 0%, #6875ff 100%);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  color: #fff;
-}
-
 /* 88x31 buttons row */
 .web2-buttons-row {
   display: flex;
@@ -1982,16 +1948,6 @@ center {
   flex-wrap: wrap;
   justify-content: center;
   padding: 8px 0;
-}
-
-.discord-button-88x31 {
-  image-rendering: pixelated;
-  transition: transform 0.15s;
-  border-radius: 2px;
-}
-
-.discord-button-88x31:hover {
-  transform: scale(1.05);
 }
 
 /* ===== SIDEBAR WIDGETS ===== */

@@ -15,7 +15,7 @@ import { createRequire } from "node:module";
 const REPO =
   process.argv.includes("--repo") ?
     process.argv[process.argv.indexOf("--repo") + 1] :
-    "skridlevsky/openchaos";
+    "melnkakis/openchaos";
 const [owner, repo] = REPO.split("/");
 
 const TOKEN = execSync("gh auth token", { encoding: "utf-8" }).trim();

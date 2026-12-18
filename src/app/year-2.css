@@ -1,0 +1,861 @@
+.y2 {
+  --y2-yellow: #ffd400;
+  --y2-black: #141414;
+  --y2-paper: #fffbea;
+  --y2-orange: #ff6a00;
+  --y2-stripes: repeating-linear-gradient(-45deg, var(--y2-yellow) 0 22px, var(--y2-black) 22px 44px);
+  min-height: 100vh;
+  background: var(--y2-paper);
+  color: var(--y2-black);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  line-height: 1.5;
+}
+
+.y2 a {
+  color: inherit;
+}
+
+.y2 h1,
+.y2 h2,
+.y2 h3 {
+  font-family: var(--y2-display), Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+/* The caution tape that runs across the top. */
+.y2-tape {
+  overflow: hidden;
+  background: var(--y2-stripes);
+  border-block: 4px solid var(--y2-black);
+  padding: 0.4rem 0;
+}
+
+.y2-tape-text {
+  display: inline-block;
+  white-space: nowrap;
+  background: var(--y2-yellow);
+  font-weight: 700;
+  padding: 0.15rem 0;
+  animation: y2-scroll 40s linear infinite;
+}
+
+@keyframes y2-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.y2-news {
+  border-bottom: 4px solid var(--y2-black);
+  background: var(--y2-black);
+  color: var(--y2-yellow);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.y2-news .ccContainer {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.y2-news h1 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.y2-news button {
+  margin-top: 0.5rem;
+  background: var(--y2-yellow);
+  color: var(--y2-black);
+  border: 2px solid var(--y2-yellow);
+  font: inherit;
+  font-weight: 700;
+  padding: 0.2rem 0.8rem;
+  cursor: pointer;
+}
+
+.y2-hero {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 0;
+}
+
+/* The space invader that perches on the Game Edition card's corner. */
+.y2-edition {
+  position: relative;
+}
+
+.y2-invader {
+  position: absolute;
+  top: -3.2rem;
+  right: -1.5rem;
+  z-index: 1;
+  font-size: clamp(4rem, 11vw, 7.5rem);
+  line-height: 1;
+  transform: rotate(8deg);
+  filter: drop-shadow(5px 5px 0 var(--y2-black));
+  animation: y2-hover 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes y2-hover {
+  from { transform: rotate(8deg) translateY(0); }
+  to { transform: rotate(8deg) translateY(-8px); }
+}
+
+/* The first card sits right under the title, like a sign on the site's fence. */
+.y2-section.y2-edition {
+  margin-top: 1rem;
+}
+
+.y2-crane {
+  display: block;
+  width: 100%;
+  max-width: 50rem;
+  height: auto;
+}
+
+.y2-crane-title {
+  font-family: var(--y2-display), Impact, sans-serif;
+  font-size: 152px;
+  fill: var(--y2-black);
+}
+
+.y2-crane-sub {
+  font-family: var(--y2-display), Impact, sans-serif;
+  font-size: 30px;
+  fill: var(--y2-black);
+}
+
+.y2-crane-steel path,
+.y2-crane-steel rect {
+  stroke: var(--y2-black);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.y2-crane-steel rect {
+  fill: var(--y2-black);
+}
+
+.y2-crane-steel .y2-crane-thin {
+  stroke-width: 2;
+}
+
+.y2-crane-steel path:not(.y2-crane-thin) {
+  stroke: var(--y2-yellow);
+  paint-order: stroke;
+}
+
+.y2-crane-ground {
+  fill: var(--y2-black);
+}
+
+.y2-crane-weight {
+  fill: var(--y2-black);
+}
+
+.y2-crane-cab {
+  fill: var(--y2-yellow);
+  stroke: var(--y2-black);
+  stroke-width: 3;
+}
+
+.y2-crane-window {
+  fill: var(--y2-paper);
+}
+
+.y2-crane-cable {
+  stroke: var(--y2-black);
+  stroke-width: 2;
+  fill: none;
+}
+
+.y2-crane-block {
+  fill: var(--y2-yellow);
+  stroke: var(--y2-black);
+  stroke-width: 4;
+}
+
+.y2-crane-two {
+  font-family: var(--y2-display), Impact, sans-serif;
+  font-size: 100px;
+  fill: var(--y2-black);
+}
+
+.y2-crane-load {
+  transform-box: view-box;
+  animation: y2-swing 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes y2-swing {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+.y2-title {
+  margin: 0;
+}
+
+.y2 main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.y2-section {
+  margin-top: 2.5rem;
+  border: 4px solid var(--y2-black);
+  background: #fff;
+  box-shadow: 8px 8px 0 var(--y2-black);
+  padding: 1.5rem;
+}
+
+.y2-section h2 {
+  position: relative;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: -1.5rem -1.5rem 2rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--y2-black);
+  color: var(--y2-yellow);
+}
+
+/* A strip of caution tape under every section's title. */
+.y2-section h2::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -14px 0;
+  height: 14px;
+  background: var(--y2-stripes);
+}
+
+.y2-section h3 {
+  font-size: 1.5rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.y2-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.y2-stat {
+  border: 3px solid var(--y2-black);
+  background: var(--y2-yellow);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.y2-stat-value {
+  font-family: var(--y2-display), Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.y2-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.y2-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border: 3px dashed var(--y2-black);
+  padding: 0.75rem;
+  text-decoration: none;
+}
+
+.y2-highlight:hover {
+  background: var(--y2-paper);
+}
+
+.y2-highlight-heading {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--y2-orange);
+}
+
+.y2-highlight-title {
+  font-weight: 700;
+}
+
+.y2-highlight-score {
+  font-size: 0.85rem;
+}
+
+.y2-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.y2-button {
+  display: inline-block;
+  border: 3px solid var(--y2-black);
+  background: var(--y2-yellow);
+  box-shadow: 4px 4px 0 var(--y2-black);
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.y2-button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--y2-black);
+}
+
+.y2-button-game {
+  background: var(--y2-orange);
+  color: #fff !important;
+  font-size: 1.15rem;
+}
+
+/* The repository's stars and a way there. */
+.y2-github {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
+
+.y2-stars {
+  font-family: var(--y2-display), Impact, sans-serif;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.y2-records {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 0.5rem 1.5rem;
+  line-height: 1.5;
+}
+
+/* Every merge of year one, in order, in a box that scrolls. */
+.y2-built {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  max-height: 22rem;
+  overflow-y: auto;
+  border: 3px solid var(--y2-black);
+  background: var(--y2-paper);
+}
+
+.y2-built li {
+  display: flex;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed rgb(20 20 20 / 0.25);
+}
+
+.y2-built-date {
+  flex: none;
+  width: 4.5rem;
+  opacity: 0.7;
+}
+
+.y2-radio {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* The jam's entries, one tile each. */
+.y2-entries-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.y2-entries-empty p {
+  margin: 0;
+}
+
+.y2-entries-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.75rem;
+}
+
+.y2-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border: 3px solid var(--y2-black);
+  background: var(--y2-paper);
+  padding: 0.9rem;
+}
+
+.y2-entry-title {
+  font-weight: 700;
+}
+
+.y2-entry-pitch {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.y2-entry-meta {
+  margin-top: auto;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.y2-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.y2-entry-actions .y2-button {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+/* The README excerpt, shown as the file itself, with the promise it made highlighted. */
+/* The README's old promise on the left, the countdown to the next merge on the right. */
+.y2-promise-kept {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "readme countdown"
+    "statement statement";
+  gap: 1.25rem 2rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.y2-promise-kept .y2-readme { grid-area: readme; }
+.y2-promise-kept .y2-aside { grid-area: countdown; }
+
+/* The stars and the countdown, stacked in the card's right-hand corner. */
+.y2-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+.y2-promise-kept .y2-statement-row { grid-area: statement; }
+
+.y2-statement-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+}
+
+/* Pushed to the card's right edge, level with the statement's last line. */
+.y2-whatis {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 0 0 0.4rem auto;
+}
+
+/* Clippy's explainer: the paperclip on the left, its speech bubble on the right. */
+.y2-clippy {
+  /* The site's CSS reset removes a dialog's default centring. */
+  margin: auto;
+  inset: 0;
+  border: 4px solid var(--y2-black);
+  box-shadow: 8px 8px 0 var(--y2-black);
+  background: var(--y2-paper);
+  padding: 1.5rem 1.5rem 1.25rem;
+  max-width: min(36rem, calc(100vw - 2rem));
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  color: var(--y2-black);
+}
+
+.y2-clippy[open] {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.y2-clippy::backdrop {
+  background: rgb(20 20 20 / 0.55);
+}
+
+.y2-clippy-image {
+  width: 5.5rem;
+  height: auto;
+  flex: none;
+}
+
+.y2-clippy-bubble {
+  position: relative;
+  flex: 1;
+  background: #fffbd0;
+  border: 3px solid var(--y2-black);
+  border-radius: 14px;
+  padding: 1rem 1.1rem 0.8rem;
+  margin-bottom: 2.5rem;
+}
+
+/* The bubble's tail, pointing down to Clippy. */
+.y2-clippy-bubble::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  bottom: 18px;
+  width: 22px;
+  height: 22px;
+  background: #fffbd0;
+  border-left: 3px solid var(--y2-black);
+  border-bottom: 3px solid var(--y2-black);
+  transform: rotate(45deg);
+}
+
+.y2-clippy-bubble p {
+  margin: 0 0 0.9rem;
+  line-height: 1.55;
+  min-height: 4.6em;
+}
+
+.y2-clippy-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.y2-clippy-actions .y2-button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.y2-clippy-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.6rem;
+  border: 0;
+  background: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.y2-readme {
+  margin: 0;
+  overflow: visible;
+  max-width: 34rem;
+  border: 3px solid var(--y2-black);
+  background: var(--y2-black);
+}
+
+.y2-readme figcaption {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--y2-yellow);
+}
+
+.y2-readme pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--y2-paper);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.y2-readme mark {
+  display: inline-block;
+  background: var(--y2-yellow);
+  padding: 0 0.3rem;
+  margin-left: -0.3rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--y2-black);
+}
+
+/* A hand-drawn arrow from the old promise down to "This year, it happens." */
+.y2-readme mark {
+  position: relative;
+}
+
+.y2-arrow {
+  position: absolute;
+  left: calc(100% + 0.4rem);
+  top: 40%;
+  width: 130px;
+  height: 70px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.y2-arrow path {
+  fill: none;
+  stroke: var(--y2-orange);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 48rem) {
+  .y2-arrow {
+    display: none;
+  }
+
+  /* On a narrow screen the title sits right above the card, so the invader perches lower. */
+  .y2-invader {
+    top: 0.1rem;
+    right: 0.2rem;
+    font-size: 3.2rem;
+  }
+
+  .y2-whatis {
+    margin: 0 auto;
+  }
+
+  .y2-promise-kept {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "readme"
+      "statement"
+      "countdown";
+  }
+}
+
+/* The countdown to the next merge, stacked: the label above, the time below. */
+.y2-countdown {
+  margin: 0;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--y2-display), Impact, sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.y2-countdown-label {
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  letter-spacing: 0.08em;
+}
+
+.y2-countdown-time {
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  line-height: 1;
+  background: var(--y2-black);
+  color: var(--y2-yellow);
+  padding: 0.15em 0.35em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.y2-statement {
+  margin: 0;
+  font-family: var(--y2-display), Impact, sans-serif;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.y2-rule {
+  border: 3px solid var(--y2-black);
+  border-left-width: 12px;
+  background: var(--y2-yellow);
+  padding: 0.9rem 1.1rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.y2-rule-label {
+  display: block;
+  font-family: var(--y2-display), Impact, sans-serif;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+/* The jam's four dates, read left to right like a road. */
+.y2-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  counter-reset: step;
+}
+
+.y2-steps li {
+  position: relative;
+  counter-increment: step;
+  padding: 2.4rem 1rem 0.5rem 0;
+  border-top: 6px solid var(--y2-black);
+  line-height: 1.45;
+}
+
+.y2-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: -1.05rem;
+  left: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--y2-black);
+  border-radius: 50%;
+  background: var(--y2-yellow);
+  font-weight: 700;
+}
+
+.y2-steps-when {
+  display: block;
+  font-family: var(--y2-display), Impact, sans-serif;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-bottom: 0.3rem;
+}
+
+.y2-enter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
+.y2-enter-steps {
+  padding-left: 1.4rem;
+  list-style: decimal;
+}
+
+.y2-enter-steps li {
+  margin: 0.6rem 0;
+  line-height: 1.55;
+}
+
+.y2-promises {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.y2-promises li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  border: 2px solid var(--y2-black);
+  background: var(--y2-paper);
+  padding: 0.55rem 0.7rem;
+  line-height: 1.45;
+}
+
+.y2-promise-icon {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+/* The buttons sit at the bottom of the "how" column, level with the last "why" tile. */
+.y2-enter-how {
+  display: flex;
+  flex-direction: column;
+}
+
+.y2-enter-how .y2-buttons {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .y2-steps {
+    grid-template-columns: 1fr;
+    border-left: 6px solid var(--y2-black);
+    margin-left: 0.9rem;
+  }
+
+  .y2-steps li {
+    border-top: 0;
+    padding: 0 0 1.25rem 1.6rem;
+  }
+
+  .y2-steps li::before {
+    top: 0;
+    left: -1.35rem;
+  }
+
+  .y2-enter {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+.y2 code {
+  white-space: nowrap;
+  background: var(--y2-paper);
+  border: 1px solid var(--y2-black);
+  padding: 0 0.25rem;
+}
+
+/* Names are sized in em, so the whole cloud shrinks together on small screens. */
+.y2-credits-names {
+  font-size: clamp(0.55rem, 2.6vw, 1rem);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.3em 0.9em;
+  font-family: var(--y2-display), Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  text-align: center;
+}
+
+.y2-credits-names a {
+  text-decoration: none;
+}
+
+.y2-credits-names a:hover {
+  color: var(--y2-orange);
+}
+
+.y2-center {
+  text-align: center;
+}
+
+.y2-small {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.y2-footer {
+  background: var(--y2-black);
+  color: var(--y2-yellow);
+  text-align: center;
+  padding: 2rem 1rem;
+  border-top: 8px solid var(--y2-yellow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .y2-tape-text,
+  .y2-crane-load,
+  .y2-invader {
+    animation: none;
+  }
+}

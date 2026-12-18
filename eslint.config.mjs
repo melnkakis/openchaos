@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The jam's game has its own stack and its own checks.
+    "game/**",
   ]),
 ]);
 

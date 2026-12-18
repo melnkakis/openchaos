@@ -19,6 +19,11 @@ export interface PullRequest {
   isTrending: boolean;
   /** Author's self-promo pitch, parsed from <!-- chaos-pitch: ... --> in the PR body */
   pitch: string | null;
+  labels: string[];
+  /** The demo link from the PR body, unchecked: see isDemoLink in jam.ts before showing it. */
+  demo: string | null;
+  /** When its newest 100 👍 were cast, newest first. */
+  upvotedAt: string[];
   mergedAt: string | null;
 }
 
@@ -69,6 +74,12 @@ function parsePitch(body: string | null): string | null {
   return pitch;
 }
 
+/** A jam entry's demo link, added by a maintainer as <!-- chaos-demo: https://... --> in the PR body. */
+function parseDemo(body: string | null): string | null {
+  const match = body?.match(/<!--\s*chaos-demo:\s*(\S+?)\s*-->/i);
+  return match ? match[1] : null;
+}
+
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 const GITHUB_REPO = "melnkakis/openchaos";
 
@@ -98,6 +109,7 @@ query($owner: String!, $repo: String!, $cursor: String) {
         mergeable
         totalCommentsCount
         author { login }
+        labels(first: 20) { nodes { name } }
         upvotes: reactions(content: THUMBS_UP, first: 100, orderBy: {field: CREATED_AT, direction: DESC}) {
           totalCount
           nodes { createdAt }
@@ -129,6 +141,7 @@ interface GraphQLPullRequest {
   totalCommentsCount: number | null;
   // null when the author's account was deleted
   author: { login: string } | null;
+  labels: { nodes: { name: string }[] } | null;
   upvotes: GraphQLReactions;
   downvotes: GraphQLReactions;
   commits: { nodes: { commit: { statusCheckRollup: { state: string } | null } }[] };
@@ -146,6 +159,15 @@ interface PullRequestsPage {
   errors?: { message: string }[];
 }
 
+function isJson(text: string): boolean {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function fetchAllPullRequests(owner: string, repo: string): Promise<GraphQLPullRequest[]> {
   const token = await getGitHubToken(repo);
   if (!token) {
@@ -158,17 +180,26 @@ async function fetchAllPullRequests(owner: string, repo: string): Promise<GraphQ
   let cursor: string | null = null;
 
   while (true) {
-    const response = await fetch("https://api.github.com/graphql", {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ query: PULL_REQUESTS_QUERY, variables: { owner, repo, cursor } }),
-      // A POST is cached only when asked to.
-      cache: "force-cache",
-      next: { revalidate: REVALIDATE_SECONDS },
-    });
+    const request = (fresh: boolean) =>
+      fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ query: PULL_REQUESTS_QUERY, variables: { owner, repo, cursor } }),
+        // A POST is cached only when asked to.
+        ...(fresh ? { cache: "no-store" as const } : { cache: "force-cache" as const, next: { revalidate: REVALIDATE_SECONDS } }),
+      });
+
+    let response = await request(false);
+    let text = response.ok ? await response.text() : "";
+    // GitHub sometimes cuts a large answer short, and the cache would keep the
+    // broken copy until it expires; ask again, past the cache.
+    if (response.ok && !isJson(text)) {
+      response = await request(true);
+      text = response.ok ? await response.text() : "";
+    }
 
     if (!response.ok) {
       if (response.status === 403 || response.status === 429) {
@@ -177,7 +208,7 @@ async function fetchAllPullRequests(owner: string, repo: string): Promise<GraphQ
       throw new Error(`GitHub API error: ${response.status}`);
     }
 
-    const page: PullRequestsPage = await response.json();
+    const page: PullRequestsPage = JSON.parse(text);
     if (page.errors?.length || !page.data) {
       throw new Error(`GitHub API error: ${page.errors?.[0]?.message ?? "no data"}`);
     }
@@ -244,6 +275,9 @@ export async function getAllPRs(): Promise<PullRequest[]> {
       hotScore: calculateHotScore(votes),
       isTrending: false, // Set by getOrganizedPRs based on top 5 hot score
       pitch: parsePitch(pr.body),
+      labels: pr.labels?.nodes.map((l) => l.name) ?? [],
+      demo: parseDemo(pr.body),
+      upvotedAt: pr.upvotes.nodes.map((n) => n.createdAt),
     };
   });
 
@@ -396,4 +430,25 @@ export async function getPRsByAuthor(username: string): Promise<PRsByAuthor> {
   const open = organized.topByVotes.filter((pr) => pr.author.toLowerCase() === lower);
   const mergedByAuthor = merged.filter((pr) => pr.author.toLowerCase() === lower);
   return { open, merged: mergedByAuthor };
+}
+
+/**
+ * The repository's current star count. Stars are public, so this works
+ * without a token too, within GitHub's smaller limit for anonymous requests.
+ */
+export async function getStarCount(): Promise<number> {
+  const [, repo] = GITHUB_REPO.split("/");
+  const token = await getGitHubToken(repo);
+  const response = await fetch(`https://api.github.com/repos/${GITHUB_REPO}`, {
+    headers: {
+      Accept: "application/vnd.github+json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    next: { revalidate: REVALIDATE_SECONDS },
+  });
+  if (!response.ok) {
+    throw new Error(`GitHub API error: ${response.status}`);
+  }
+  const { stargazers_count } = (await response.json()) as { stargazers_count: number };
+  return stargazers_count;
 }

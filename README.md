@@ -30,9 +30,9 @@ A year ago, this README said someone could submit a PR that "turns it into a gam
 
 ### Why enter
 
+- **The winner lives on.** Your game becomes OpenChaos itself, and the community keeps building it, week after week, all year.
 - **No entry is wasted.** Every one gets a place in the jam gallery in the museum.
 - **Ideas come back.** Anything from an entry that didn't win can be proposed into the winner later.
-- **Every entrant is a Founder of Year 2:** a role on our Discord, and a place in the Year 2 credits.
 - **Teams are welcome.** Join forces and build one thing together.
 - **Show what you can build in a month,** with AI or by hand. Both are welcome.
 

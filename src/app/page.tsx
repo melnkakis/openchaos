@@ -34,9 +34,9 @@ const JAM = [
 ];
 
 const PROMISES = [
+  { icon: "🌱", title: "The winner lives on.", text: "Your game becomes OpenChaos itself, and the community keeps building it, week after week, all year." },
   { icon: "🖼️", title: "No entry is wasted.", text: "Every one gets a place in the jam gallery in the museum." },
   { icon: "💡", title: "Ideas come back.", text: "Anything from an entry that didn't win can be proposed into the winner later." },
-  { icon: "🏅", title: "Every entrant is a Founder of Year 2:", text: "a role on our Discord, and a place in the Year 2 credits." },
   { icon: "🤝", title: "Teams are welcome.", text: "Join forces and build one thing together." },
   { icon: "🛠️", title: "Show what you can build in a month,", text: "with AI or by hand. Both are welcome." },
 ];

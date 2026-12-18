@@ -1,0 +1,626 @@
+{
+ "collectedAt": "2026-12-18T19:19:36.897Z",
+ "stars": 948,
+ "opened": 192,
+ "merged": 56,
+ "votes": 7302,
+ "voters": 3360,
+ "contributors": 59,
+ "comments": 737,
+ "mostLoved": {
+  "number": 6,
+  "title": "Calculate `+1` and `-1` reaction",
+  "merged": true,
+  "up": 903,
+  "down": 33
+ },
+ "mostRejected": {
+  "number": 15,
+  "title": "Visibility boost to PRs by users with previous merges",
+  "merged": false,
+  "up": 4,
+  "down": 77
+ },
+ "mostControversial": {
+  "number": 13,
+  "title": "Rewrite it in rust",
+  "merged": false,
+  "up": 749,
+  "down": 273
+ },
+ "shutItDown": {
+  "number": 2,
+  "title": "Vote to shut it down",
+  "merged": false,
+  "up": 67,
+  "down": 83
+ },
+ "busiestDay": {
+  "date": "2026-01-10",
+  "votes": 1832
+ },
+ "mostDiscussed": {
+  "number": 47,
+  "title": "IE6 mode, welcome back to GeoCities in 1999",
+  "comments": 27
+ },
+ "merges": [
+  {
+   "number": 6,
+   "title": "Calculate `+1` and `-1` reaction",
+   "mergedAt": "2026-01-11T09:00:37Z"
+  },
+  {
+   "number": 86,
+   "title": "Fix pagination bug hiding older PRs",
+   "mergedAt": "2026-01-12T20:20:50Z"
+  },
+  {
+   "number": 51,
+   "title": "Chaos each day",
+   "mergedAt": "2026-01-18T09:00:56Z"
+  },
+  {
+   "number": 47,
+   "title": "IE6 mode, welcome back to GeoCities in 1999",
+   "mergedAt": "2026-01-19T08:38:21Z"
+  },
+  {
+   "number": 8,
+   "title": "Add PR health indicators (merge conflicts & CI status)",
+   "mergedAt": "2026-01-20T09:01:31Z"
+  },
+  {
+   "number": 52,
+   "title": "Show the age of PRs",
+   "mergedAt": "2026-01-21T09:00:01Z"
+  },
+  {
+   "number": 60,
+   "title": "Add Hall of Chaos - Past Winners section",
+   "mergedAt": "2026-01-22T09:00:19Z"
+  },
+  {
+   "number": 11,
+   "title": "Always use light mode in system dark mode, and vice versa",
+   "mergedAt": "2026-01-23T09:00:09Z"
+  },
+  {
+   "number": 14,
+   "title": "Added dickbutt",
+   "mergedAt": "2026-01-24T19:00:46Z"
+  },
+  {
+   "number": 71,
+   "title": "cat",
+   "mergedAt": "2026-01-25T18:59:36Z"
+  },
+  {
+   "number": 63,
+   "title": "Add Automatic Merge",
+   "mergedAt": "2026-01-26T19:00:49Z"
+  },
+  {
+   "number": 73,
+   "title": "Adds SixSeven Support",
+   "mergedAt": "2026-01-27T20:39:21Z"
+  },
+  {
+   "number": 119,
+   "title": "Fix merge conflict indicator showing false positives",
+   "mergedAt": "2026-01-28T19:07:49Z"
+  },
+  {
+   "number": 126,
+   "title": "Add Clippy, the helpful assistant!",
+   "mergedAt": "2026-01-29T19:02:23Z"
+  },
+  {
+   "number": 49,
+   "title": "Every one is exited for the countdown end, added millisecond in countdown for make feel thins going faster",
+   "mergedAt": "2026-01-30T19:00:05Z"
+  },
+  {
+   "number": 62,
+   "title": "1.337% chance to see nothing",
+   "mergedAt": "2026-01-31T19:00:01Z"
+  },
+  {
+   "number": 67,
+   "title": "Replace 10% of PR links with Rickrolls",
+   "mergedAt": "2026-02-01T19:06:06Z"
+  },
+  {
+   "number": 129,
+   "title": "Deprioritize PRs with merge conflicts in ranking",
+   "mergedAt": "2026-02-02T19:10:23Z"
+  },
+  {
+   "number": 76,
+   "title": "Runs freeDoom",
+   "mergedAt": "2026-02-03T19:02:31Z"
+  },
+  {
+   "number": 109,
+   "title": "I pinky swear I won't force-push something weird to this branch at 16:59 UTC",
+   "mergedAt": "2026-02-04T19:15:17Z"
+  },
+  {
+   "number": 90,
+   "title": "💨 Add fartscroll.js",
+   "mergedAt": "2026-02-05T19:06:36Z"
+  },
+  {
+   "number": 89,
+   "title": "add 404 cat",
+   "mergedAt": "2026-02-06T19:06:38Z"
+  },
+  {
+   "number": 138,
+   "title": "Indicate when the maintainer is being a naughty boy.",
+   "mergedAt": "2026-02-07T19:35:57Z"
+  },
+  {
+   "number": 153,
+   "title": "🔥💀 DEMOCRACY UPRISING: THE PEOPLE CAN FINALLY VOTE 💀🔥",
+   "mergedAt": "2026-02-08T19:12:34Z"
+  },
+  {
+   "number": 69,
+   "title": "Hot score perfection for the trending section",
+   "mergedAt": "2026-02-09T19:31:29Z"
+  },
+  {
+   "number": 77,
+   "title": "Dad, can we add random favicons?",
+   "mergedAt": "2026-02-10T19:04:09Z"
+  },
+  {
+   "number": 122,
+   "title": "Make your PR rhyme to merge on time",
+   "mergedAt": "2026-02-11T20:20:49Z"
+  },
+  {
+   "number": 130,
+   "title": "It's been a while, so change to text-only ASCII style",
+   "mergedAt": "2026-02-12T19:00:09Z"
+  },
+  {
+   "number": 103,
+   "title": "take these coconuts, they make me go go nuts",
+   "mergedAt": "2026-02-13T19:00:02Z"
+  },
+  {
+   "number": 124,
+   "title": "feat: Show PR rank, uh, it's dank",
+   "mergedAt": "2026-02-14T19:33:38Z"
+  },
+  {
+   "number": 132,
+   "title": "ASCII nav with views for all the PR news",
+   "mergedAt": "2026-02-15T19:00:32Z"
+  },
+  {
+   "number": 185,
+   "title": "Add old-age death: PRs take their final breath",
+   "mergedAt": "2026-02-16T19:02:41Z"
+  },
+  {
+   "number": 70,
+   "title": "When the world's in disarray, this banner has something to say!.",
+   "mergedAt": "2026-02-17T22:00:10Z"
+  },
+  {
+   "number": 163,
+   "title": "Web 2.0 joins the fray, ASCII's here to stay",
+   "mergedAt": "2026-02-18T19:06:04Z"
+  },
+  {
+   "number": 115,
+   "title": "Upgrade Midi Player — make it a GTA radio slayer!",
+   "mergedAt": "2026-02-19T19:12:16Z"
+  },
+  {
+   "number": 168,
+   "title": "Mergeability detection for automerge correction",
+   "mergedAt": "2026-02-20T23:48:13Z"
+  },
+  {
+   "number": 95,
+   "title": "On app start, log Guy Fieri ASCII art",
+   "mergedAt": "2026-02-21T19:44:34Z"
+  },
+  {
+   "number": 202,
+   "title": "Fix the mobile scroll, bring World Chaos under control",
+   "mergedAt": "2026-02-22T19:25:07Z"
+  },
+  {
+   "number": 125,
+   "title": "add mad Chaos Points",
+   "mergedAt": "2026-02-23T19:29:58Z"
+  },
+  {
+   "number": 195,
+   "title": "Three stitches for the old-age and automerge hitches",
+   "mergedAt": "2026-02-24T19:22:42Z"
+  },
+  {
+   "number": 203,
+   "title": "Send Dickbutt and Doom to the virtual museum room",
+   "mergedAt": "2026-02-25T19:27:33Z"
+  },
+  {
+   "number": 204,
+   "title": "Extra! Extra! The Daily Chaos theme is here to stay, read all about it today!",
+   "mergedAt": "2026-02-26T19:28:50Z"
+  },
+  {
+   "number": 201,
+   "title": "Your arrows glow to show the flow of every vote below",
+   "mergedAt": "2026-02-27T19:58:09Z"
+  },
+  {
+   "number": 207,
+   "title": "Fix automerge rhymes-with resolution for the elation of the nation",
+   "mergedAt": "2026-02-28T19:09:49Z"
+  },
+  {
+   "number": 156,
+   "title": "README is the clear guide, RULES.md steps aside",
+   "mergedAt": "2026-03-01T19:23:13Z"
+  },
+  {
+   "number": 187,
+   "title": "Cat and Scat 🐱",
+   "mergedAt": "2026-03-02T19:36:54Z"
+  },
+  {
+   "number": 213,
+   "title": "Fix automerge: skip the unmergeable surge, let pending with no count emerge",
+   "mergedAt": "2026-03-03T19:36:48Z"
+  },
+  {
+   "number": 218,
+   "title": "Once a week the best shall speak - ten votes to earn the merge you seek",
+   "mergedAt": "2026-03-04T19:14:21Z"
+  },
+  {
+   "number": 219,
+   "title": "The maintainer's last veto stands, putting merge power in the people's hands",
+   "mergedAt": "2026-03-07T19:09:04Z"
+  },
+  {
+   "number": 220,
+   "title": "Fix the countdown clock to tick toward Saturday's block",
+   "mergedAt": "2026-03-14T19:13:23Z"
+  },
+  {
+   "number": 211,
+   "title": "Parting with the farting: move fartscroll.js to the Museum",
+   "mergedAt": "2026-03-21T19:11:22Z"
+  },
+  {
+   "number": 210,
+   "title": "User profiles will bring smiles for miles",
+   "mergedAt": "2026-03-29T18:31:01Z"
+  },
+  {
+   "number": 193,
+   "title": "Type a command and take a stand, the chaos terminal is grand",
+   "mergedAt": "2026-04-12T12:05:28Z"
+  },
+  {
+   "number": 199,
+   "title": "Add author quote to earn your vote",
+   "mergedAt": "2026-04-18T19:20:46Z"
+  },
+  {
+   "number": 217,
+   "title": "A welcome popup springs up to say hey, so new visitors don't wander away",
+   "mergedAt": "2026-04-25T19:22:20Z"
+  },
+  {
+   "number": 222,
+   "title": "Add vaporwave theme with neon dreams and purple gleams",
+   "mergedAt": "2026-05-02T19:27:07Z"
+  }
+ ],
+ "credits": [
+  {
+   "login": "bigintersmind",
+   "count": 27,
+   "weight": 17
+  },
+  {
+   "login": "matthewmayer",
+   "count": 15,
+   "weight": 12
+  },
+  {
+   "login": "melnkakis",
+   "count": 6,
+   "weight": 4.5
+  },
+  {
+   "login": "sevonj",
+   "count": 5,
+   "weight": 3.5
+  },
+  {
+   "login": "addshore",
+   "count": 7,
+   "weight": 3
+  },
+  {
+   "login": "bpottle",
+   "count": 8,
+   "weight": 3
+  },
+  {
+   "login": "amanbabuhemant",
+   "count": 2,
+   "weight": 2
+  },
+  {
+   "login": "lens0021",
+   "count": 8,
+   "weight": 2
+  },
+  {
+   "login": "Saturate",
+   "count": 11,
+   "weight": 2
+  },
+  {
+   "login": "Daviey",
+   "count": 4,
+   "weight": 1.75
+  },
+  {
+   "login": "FelixLttks",
+   "count": 3,
+   "weight": 1.5
+  },
+  {
+   "login": "Loeffeldude",
+   "count": 2,
+   "weight": 1.25
+  },
+  {
+   "login": "TheHamkerCat",
+   "count": 2,
+   "weight": 1.25
+  },
+  {
+   "login": "yokeTH",
+   "count": 2,
+   "weight": 1.25
+  },
+  {
+   "login": "ArnaudValette",
+   "count": 1,
+   "weight": 1
+  },
+  {
+   "login": "BetonZM",
+   "count": 1,
+   "weight": 1
+  },
+  {
+   "login": "chillinPanda",
+   "count": 1,
+   "weight": 1
+  },
+  {
+   "login": "ectucker1",
+   "count": 1,
+   "weight": 1
+  },
+  {
+   "login": "EliasPh",
+   "count": 1,
+   "weight": 1
+  },
+  {
+   "login": "GazSecOps",
+   "count": 5,
+   "weight": 1
+  },
+  {
+   "login": "GoodPassiveMan",
+   "count": 1,
+   "weight": 1
+  },
+  {
+   "login": "hpinsley",
+   "count": 1,
+   "weight": 1
+  },
+  {
+   "login": "Kl0ven",
+   "count": 30,
+   "weight": 1
+  },
+  {
+   "login": "Mad182",
+   "count": 1,
+   "weight": 1
+  },
+  {
+   "login": "magicmicah",
+   "count": 1,
+   "weight": 1
+  },
+  {
+   "login": "robpc",
+   "count": 4,
+   "weight": 1
+  },
+  {
+   "login": "DanielEScherzer",
+   "count": 2,
+   "weight": 0.5
+  },
+  {
+   "login": "dfk1352",
+   "count": 2,
+   "weight": 0.5
+  },
+  {
+   "login": "fccview",
+   "count": 2,
+   "weight": 0.5
+  },
+  {
+   "login": "henryivesjones",
+   "count": 2,
+   "weight": 0.5
+  },
+  {
+   "login": "ksurya",
+   "count": 2,
+   "weight": 0.5
+  },
+  {
+   "login": "mario-donnarumma",
+   "count": 2,
+   "weight": 0.5
+  },
+  {
+   "login": "Nickhoyer",
+   "count": 2,
+   "weight": 0.5
+  },
+  {
+   "login": "smallshao",
+   "count": 2,
+   "weight": 0.5
+  },
+  {
+   "login": "vlrmprjct",
+   "count": 2,
+   "weight": 0.5
+  },
+  {
+   "login": "addisonking",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "antonmyrberg",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "bircni",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "blopa",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "Dart120",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "devnulljason",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "Dragas",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "icco",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "julian9499",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "kouta-kun",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "md-weber",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "Mognakor",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "MrDanielHarka",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "NotArceuid",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "prakashsellathurai",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "qwldcl-del",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "recepbayraktar",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "Salman-Sali",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "sungdark",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "Swizz",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "tcurley1",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "teccdev",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "Tenvy",
+   "count": 1,
+   "weight": 0.25
+  },
+  {
+   "login": "wvanlit",
+   "count": 1,
+   "weight": 0.25
+  }
+ ]
+}

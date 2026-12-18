@@ -60,8 +60,12 @@ jobs:
               return false;
             }
 
-            // Fetch all open PRs, compute net votes, and return ranked by votes (newest first for ties)
-            async function getRankedPRs() {
+            // The Year 2 game jam (.github/scripts/jam.mjs): no merges while it runs,
+            // then a count where only entries can win.
+            const jam = await import(process.cwd() + '/.github/scripts/jam.mjs');
+            const phase = jam.phase(Date.now());
+
+            async function listOpenPRs() {
               let allPRs = [];
               let page = 1;
               while (true) {
@@ -72,18 +76,66 @@ jobs:
                 if (prs.data.length < 100) break;
                 page++;
               }
+              return allPRs;
+            }
+
+            async function listAll(method, params) {
+              let all = [];
+              let page = 1;
+              while (true) {
+                const result = await method({ ...params, per_page: 100, page });
+                all = all.concat(result.data);
+                if (result.data.length < 100) break;
+                page++;
+              }
+              return all;
+            }
+
+            if (phase === 'building') {
+              console.log(`Game jam: entries are being built. No merges until ${new Date(jam.VOTING_CLOSES).toISOString()}.`);
+              return;
+            }
+
+            if (phase === 'voting') {
+              // Freeze every entry at its current commit; a change from here on takes it out of the running.
+              for (const pr of (await listOpenPRs()).filter((pr) => jam.isEntry(pr.labels))) {
+                const comments = await listAll(github.rest.issues.listComments, { owner, repo, issue_number: pr.number });
+                if (jam.frozenSha(comments)) continue;
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: pr.number, body: jam.freezeComment(pr.head.sha)
+                });
+                console.log(`Froze entry #${pr.number} at ${pr.head.sha}.`);
+              }
+              console.log(`Game jam: voting week. No merges until ${new Date(jam.VOTING_CLOSES).toISOString()}.`);
+              return;
+            }
+
+            // Fetch all open PRs, compute their votes, and return them ranked (newest first for ties).
+            // On the jam's count only frozen, unchanged entries take part, scored by 👍 from the
+            // voting week; afterwards, entries that didn't win stay out of the weekly merge.
+            async function getRankedPRs() {
+              const allPRs = (await listOpenPRs()).filter((pr) =>
+                phase === 'counting' ? jam.isEntry(pr.labels) : !jam.isEntry(pr.labels)
+              );
 
               const results = await Promise.allSettled(
                 allPRs.map(async (pr) => {
-                  let allReactions = [];
-                  let reactPage = 1;
-                  while (true) {
-                    const reactions = await github.rest.reactions.listForIssue({
-                      owner, repo, issue_number: pr.number, per_page: 100, page: reactPage
-                    });
-                    allReactions = allReactions.concat(reactions.data);
-                    if (reactions.data.length < 100) break;
-                    reactPage++;
+                  const allReactions = await listAll(github.rest.reactions.listForIssue, {
+                    owner, repo, issue_number: pr.number
+                  });
+
+                  if (phase === 'counting') {
+                    const comments = await listAll(github.rest.issues.listComments, { owner, repo, issue_number: pr.number });
+                    const frozen = jam.frozenSha(comments);
+                    if (frozen !== pr.head.sha) {
+                      console.log(`  Entry #${pr.number} ${frozen ? 'changed after the freeze' : 'was never frozen'} — out of the running.`);
+                      return null;
+                    }
+                    const thumbsUp = jam.jamVotes(allReactions);
+                    return {
+                      number: pr.number, title: pr.title, author: pr.user.login, createdAt: pr.created_at,
+                      thumbsUp, thumbsDown: 0, votes: thumbsUp
+                    };
                   }
 
                   const thumbsUp = allReactions.filter(r => r.content === '+1').length;
@@ -104,13 +156,13 @@ jobs:
               const prsWithVotes = [];
               for (const [i, result] of results.entries()) {
                 if (result.status === 'fulfilled') {
-                  prsWithVotes.push(result.value);
+                  if (result.value) prsWithVotes.push(result.value);
                 } else {
                   console.log(`  WARNING: Failed to fetch reactions for PR #${allPRs[i].number}: ${result.reason.message}`);
                 }
               }
 
-              // Sort by net votes descending, then by newest first for tiebreaker
+              // Sort by votes descending, then by newest first for tiebreaker
               prsWithVotes.sort((a, b) =>
                 (b.votes - a.votes) ||
                 (new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
@@ -121,21 +173,24 @@ jobs:
 
             const rankedPRs = await getRankedPRs();
             if (rankedPRs.length === 0) {
-              console.log("No open PRs found.");
+              console.log(phase === 'counting' ? "No frozen jam entries found." : "No open PRs found.");
               return;
             }
 
-            console.log("=== PR Rankings ===");
+            console.log(phase === 'counting' ? "=== Game jam: entries by 👍 from the voting week ===" : "=== PR Rankings ===");
             for (const pr of rankedPRs) {
-              console.log(`#${pr.number} — ${pr.votes} net votes — "${pr.title}" by @${pr.author}`);
+              console.log(`#${pr.number} — ${pr.votes} ${phase === 'counting' ? 'votes' : 'net votes'} — "${pr.title}" by @${pr.author}`);
             }
             console.log("===================\n");
 
             // Iterate through ranked PRs, merge the first mergeable one
             for (let rank = 0; rank < rankedPRs.length; rank++) {
               const pr = rankedPRs[rank];
-              if (pr.votes < 10) {
-                console.log(`PR #${pr.number} has ${pr.votes} net votes — stopping (minimum 10 net votes required).`);
+              // In the jam's count the entry with the most votes wins, however few;
+              // otherwise a PR needs at least 10 net votes.
+              const minimum = phase === 'counting' ? 1 : 10;
+              if (pr.votes < minimum) {
+                console.log(`PR #${pr.number} has ${pr.votes} votes — stopping (minimum ${minimum} required).`);
                 break;
               }
 
@@ -220,11 +275,12 @@ jobs:
 
                 try {
                   const body = [
-                    `This PR won the weekly race,`,
-                    `Merged with chaos, grace, and pace!`,
+                    ...(phase === 'counting'
+                      ? [`The jam is done, the votes are in:`, `this game is OpenChaos, let the building begin!`]
+                      : [`This PR won the weekly race,`, `Merged with chaos, grace, and pace!`]),
                     ``,
                     `**Votes:** +${pr.votes} net (${pr.thumbsUp} :+1: / ${pr.thumbsDown} :-1:)`,
-                    `**Rank:** #${rank + 1} of ${rankedPRs.length} open PRs`,
+                    `**Rank:** #${rank + 1} of ${rankedPRs.length} ${phase === 'counting' ? 'jam entries' : 'open PRs'}`,
                     `**Author:** @${pr.author}`,
                   ].join('\n');
                   await github.rest.issues.createComment({

@@ -57,22 +57,13 @@ export function Web2Layout({ children }: Web2LayoutProps) {
                   <div className="web2-widget-header">Get Involved</div>
                   <div className="web2-widget-body" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                     <a
-                      href="https://github.com/skridlevsky/openchaos"
+                      href="https://github.com/melnkakis/openchaos"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="guestbook-button"
                       style={{ textAlign: 'center', margin: 0, display: 'block', textDecoration: 'none' }}
                     >
                       View on GitHub
-                    </a>
-                    <a
-                      href="https://discord.gg/6S5T5DyzZq"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="discord-chat-button"
-                      style={{ textAlign: 'center', margin: 0, display: 'block' }}
-                    >
-                      Join the Chaos!
                     </a>
                     <a
                       href="/museum"

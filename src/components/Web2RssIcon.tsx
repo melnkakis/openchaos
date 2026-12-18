@@ -1,7 +1,7 @@
 export function Web2RssIcon() {
   return (
     <a
-      href="https://github.com/skridlevsky/openchaos/pulls.atom"
+      href="https://github.com/melnkakis/openchaos/pulls.atom"
       target="_blank"
       rel="noopener noreferrer"
       className="web2-rss-icon"

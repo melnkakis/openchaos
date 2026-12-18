@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
     }
 
     const response = await fetch(
-      `https://api.github.com/repos/skridlevsky/openchaos/issues/${prNumber}/reactions`,
+      `https://api.github.com/repos/melnkakis/openchaos/issues/${prNumber}/reactions`,
       {
         method: 'POST',
         headers: {
